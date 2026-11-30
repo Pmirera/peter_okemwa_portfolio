@@ -1,3 +1,3 @@
-import { ProjectsPage } from '@/components/site'
-export const metadata = { title: 'Projects' }
+import { ProjectsPage } from '@/components/portfolio'
+export const metadata = { title: 'Projects', description: 'Selected websites and digital experiences by Peter Okemwa.' }
 export default function Page() { return <ProjectsPage /> }

@@ -1,4 +1,4 @@
-import { HomePage } from '@/components/site'
+import { HomePage } from '@/components/portfolio'
 
 export default function Page() {
   return <HomePage />

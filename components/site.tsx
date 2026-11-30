@@ -6,9 +6,9 @@ import { type ComponentType, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Code2, Database, Globe2, Layout, Mail, MapPin, Menu, Phone, X, Zap } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 
-function InstagramIcon() {
+function InstagramIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" className="h-4 w-4">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" className={className ?? 'h-4 w-4'}>
       <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" strokeWidth="1.8" />
       <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.8" />
       <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" />
@@ -16,17 +16,17 @@ function InstagramIcon() {
   )
 }
 
-function LinkedInIcon() {
+function LinkedInIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className="h-4 w-4">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className={className ?? 'h-4 w-4'}>
       <path d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.4a1.56 1.56 0 0 1 0 3.1ZM5.3 9.99h3.28v8.78H5.3V9.99Zm5.08 0h3.15v1.2h.04c.44-.84 1.52-1.72 3.13-1.72 3.35 0 3.97 2.2 3.97 5.06v4.24h-3.28v-3.97c0-1.02-.02-2.32-1.42-2.32-1.42 0-1.64 1.1-1.64 2.24v4.05H10.38V9.99Z" />
     </svg>
   )
 }
 
-function XIcon() {
+function XIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className="h-4 w-4">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className={className ?? 'h-4 w-4'}>
       <path d="M18.9 2h3.5l-7.7 8.8L22.7 22h-6.9l-5.4-7.8L4.4 22H.9l8.2-9.4L1.3 2h7.1l4.9 7.2L18.9 2Zm-1.2 18h1.9L7.5 3.8H5.5L17.7 20Z" />
     </svg>
   )
@@ -52,14 +52,14 @@ const projects = [
 
 function Nav() {
   const [open, setOpen] = useState(false)
-  const links = [['About', '/about'], ['Resume', '/resume'], ['Services', '/services'], ['Projects', '/projects'], ['Contact', '/contact']]
+  const links = [['About', '/about'], ['Resume', '/resume'], ['Services', '/services'], ['Projects', '/projects'], ['Process', '/#process'], ['Contact', '/contact']]
   return <><header className="sticky top-0 z-50 border-b border-white/10 bg-background/85 backdrop-blur-xl">
     <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
       <Link href="/" className="font-mono text-sm font-bold tracking-tight text-foreground">PO<span className="text-primary">.</span></Link>
-      <nav className="hidden items-center gap-5 md:flex">{links.map(([label, href]) => <Link key={label} href={href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</Link>)}<ThemeToggle/></nav>
+      <nav className="hidden items-center gap-5 md:flex">{links.map(([label, href]) => <Link key={label} href={href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</Link>)}<Link href="/quote" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Request a Quote</Link><ThemeToggle/></nav>
       <div className="flex items-center gap-2 md:hidden"><ThemeToggle/><button className="rounded-lg p-2 text-muted-foreground" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X size={22}/> : <Menu size={22}/>}</button></div>
     </div>
-    {open && <nav className="border-t border-white/10 px-5 py-4 md:hidden">{links.map(([label, href]) => <Link onClick={() => setOpen(false)} key={label} href={href} className="block py-3 text-sm text-muted-foreground">{label}</Link>)}</nav>}
+    {open && <nav className="border-t border-white/10 px-5 py-4 md:hidden">{[...links, ['Request a Quote', '/quote']].map(([label, href]) => <Link onClick={() => setOpen(false)} key={label} href={href} className={label === 'Request a Quote' ? 'mt-2 block rounded-full bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground' : 'block py-3 text-sm text-muted-foreground'}>{label}</Link>)}</nav>}
   </header></>
 }
 
@@ -531,6 +531,14 @@ export function ResumePage() {
     },
   ]
 
+  const certifications = [
+    {
+      title: 'Data Analytics Certification',
+      institution: 'Faith Tech Mwangaza Trust Foundation',
+      period: 'May 2026 – August 2026',
+    },
+  ]
+
   const experience = [
     {
       title: 'Industrial Attachment — Information Technology',
@@ -705,24 +713,6 @@ export function ResumePage() {
               </div>
 
               <div>
-                <h2 className="mb-5 text-2xl font-semibold tracking-[-0.04em] text-foreground">Experience</h2>
-                <div className="space-y-5">
-                  {experience.map((item) => (
-                    <div key={`${item.title}-${item.period}`} className="rounded-[1.3rem] border border-border bg-background p-5">
-                      <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
-                        <div>
-                          <h3 className="text-lg font-semibold text-foreground">{item.title}</h3>
-                          <p className="mt-1 text-sm text-primary">{item.company}</p>
-                        </div>
-                        <span className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{item.period}</span>
-                      </div>
-                      <p className="mt-4 text-sm leading-7 text-muted-foreground">{item.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
                 <h2 className="mb-5 text-2xl font-semibold tracking-[-0.04em] text-foreground">Education</h2>
                 <div className="space-y-4">
                   {education.map((item) => (
@@ -735,6 +725,41 @@ export function ResumePage() {
                         <span className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{item.period}</span>
                       </div>
                       {item.result ? <p className="mt-3 text-sm text-primary">{item.result}</p> : null}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h2 className="mb-5 text-2xl font-semibold tracking-[-0.04em] text-foreground">Professional Certifications</h2>
+                <div className="space-y-4">
+                  {certifications.map((item) => (
+                    <div key={`${item.title}-${item.period}`} className="rounded-[1.2rem] border border-border bg-background p-4">
+                      <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+                        <div>
+                          <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
+                          <p className="mt-1 text-sm text-muted-foreground">{item.institution}</p>
+                        </div>
+                        <span className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{item.period}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h2 className="mb-5 text-2xl font-semibold tracking-[-0.04em] text-foreground">Professional Experience</h2>
+                <div className="space-y-5">
+                  {experience.map((item) => (
+                    <div key={`${item.title}-${item.period}`} className="rounded-[1.3rem] border border-border bg-background p-5">
+                      <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+                        <div>
+                          <h3 className="text-lg font-semibold text-foreground">{item.title}</h3>
+                          <p className="mt-1 text-sm text-primary">{item.company}</p>
+                        </div>
+                        <span className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{item.period}</span>
+                      </div>
+                      <p className="mt-4 text-sm leading-7 text-muted-foreground">{item.description}</p>
                     </div>
                   ))}
                 </div>
@@ -792,4 +817,3 @@ export function ProjectsPage() {
 export function SimplePage({ title, eyebrow, body }: { title: string; eyebrow: string; body: string }) { return <ProjectsPage /> }
 
 export { projects, ProjectVisual }
-
